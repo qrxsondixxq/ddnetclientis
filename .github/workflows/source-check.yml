@@ -40,6 +40,7 @@ jobs:
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           Get-ChildItem build -Recurse -Include DDNet.exe,BestModify.dll | Select-Object FullName,Length | Format-Table -AutoSize | Out-String | Add-Content source-report.txt
       - name: Publish inspection report
+        continue-on-error: true
         shell: pwsh
         run: |
           git config user.name "github-actions[bot]"
