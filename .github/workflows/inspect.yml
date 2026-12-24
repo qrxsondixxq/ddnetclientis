@@ -1,8 +1,5 @@
 name: Inspect source archives
 on:
-  push:
-    paths:
-      - ".github/workflows/inspect.yml"
   workflow_dispatch:
 jobs:
   inspect:
@@ -14,12 +11,14 @@ jobs:
         run: |
           Expand-Archive -LiteralPath aunixneed.zip -DestinationPath aunix -Force
           Expand-Archive -LiteralPath defaultclient.zip -DestinationPath defaultclient -Force
-          "=== Aunix top-level ===" | Out-File inventory.txt
-          Get-ChildItem aunix -Force | Select-Object Mode,Length,Name | Format-Table -AutoSize | Out-String | Add-Content inventory.txt
-          "=== Default client top-level ===" | Add-Content inventory.txt
-          Get-ChildItem defaultclient -Force | Select-Object Mode,Length,Name | Format-Table -AutoSize | Out-String | Add-Content inventory.txt
-          "=== Build files ===" | Add-Content inventory.txt
-          Get-ChildItem aunix,defaultclient -Recurse -File -Include CMakeLists.txt,Makefile,*.sln,*.vcxproj,README*,BUILDING* | Select-Object -First 100 FullName | Out-String | Add-Content inventory.txt
+          "=== Aunix directories ===" | Out-File inventory.txt
+          Get-ChildItem aunix -Directory -Recurse | Select-Object -First 100 FullName | Out-String | Add-Content inventory.txt
+          "=== Default directories ===" | Add-Content inventory.txt
+          Get-ChildItem defaultclient -Directory -Recurse | Select-Object -First 100 FullName | Out-String | Add-Content inventory.txt
+          "=== All files (first 300) ===" | Add-Content inventory.txt
+          Get-ChildItem aunix,defaultclient -Recurse -File | Select-Object -First 300 FullName,Length | Format-Table -AutoSize | Out-String | Add-Content inventory.txt
+          "=== Build/project files ===" | Add-Content inventory.txt
+          Get-ChildItem aunix,defaultclient -Recurse -File | Where-Object { $_.Name -match 'CMakeLists.txt|Makefile|\.sln$|\.vcxproj$|README|BUILDING|\.zip$|\.7z$' } | Select-Object -First 200 FullName,Length | Format-Table -AutoSize | Out-String | Add-Content inventory.txt
       - uses: actions/upload-artifact@v4
         with:
           name: source-inventory
