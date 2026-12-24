@@ -31,8 +31,8 @@ replace_once(
 
 replace_once(
     src,
-    '#include "gameclient.h"\n',
-    '#include "gameclient.h"\n\n#if defined(CONF_FAMILY_WINDOWS)\n#define WIN32_LEAN_AND_MEAN\n#define NOMINMAX\n#include <windows.h>\n#include <cwchar>\n#endif\n'
+    '#include "gameclient.h"\n\n#if defined(CONF_FAMILY_WINDOWS)\n#define WIN32_LEAN_AND_MEAN\n#define NOMINMAX\n#include <windows.h>\n#include <cwchar>\n#endif\n',
+    '#include "gameclient.h"\n'
 )
 
 methods = r'''
