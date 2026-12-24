@@ -14,7 +14,7 @@ jobs:
       - name: Checkout official DDNet source
         shell: pwsh
         run: |
-          git clone --depth 1 https://github.com/ddnet/ddnet.git ddnet
+          git clone --depth 1 --recursive --shallow-submodules https://github.com/ddnet/ddnet.git ddnet
           git -C ddnet rev-parse HEAD | Out-File source-commit.txt
           Get-Content ddnet/src/game/version.h | Out-File version.txt
           git ls-remote --tags --refs https://github.com/ddnet/ddnet.git | Select-String -Pattern '20[.]4|20_4|v20[.]4' | Out-File tags-20.4.txt
