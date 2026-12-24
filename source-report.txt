@@ -1,0 +1,462 @@
+=== Source root ===
+
+Name                Mode
+----                ----
+.cargo              d----
+.git                d--h-
+.github             d----
+.gitlab             d----
+.oss-scanner        d----
+cmake               d----
+data                d----
+datasrc             d----
+ddnet-libs          d----
+docs                d----
+man                 d----
+other               d----
+scripts             d----
+src                 d----
+.clang-format       -a---
+.clang-tidy         -a---
+.clangd             -a---
+.editorconfig       -a---
+.gitattributes      -a---
+.gitignore          -a---
+.gitlab-ci.yml      -a---
+.gitmodules         -a---
+.mailmap            -a---
+.typos.toml         -a---
+Cargo.lock          -a---
+Cargo.toml          -a---
+CMakeLists.txt      -a---
+codecov.yml         -a---
+deny.toml           -a---
+Dockerfile          -a---
+Doxyfile            -a---
+formatting-revs.txt -a---
+license.txt         -a---
+memcheck.supp       -a---
+README.md           -a---
+ruff.toml           -a---
+storage.cfg         -a---
+valgrind.supp       -a---
+
+
+=== Build system ===
+
+FullName
+--------
+D:\a\ddnetclientis\ddnetclientis\ddnet\CMakeLists.txt
+
+
+=== Extension/plugin interface references ===
+
+Path                                                                       LineNumber Line
+----                                                                       ---------- ----
+D:\a\ddnetclientis\ddnetclientis\ddnet\src\base\crashdump.cpp                      19 	HMODULE pCrashdumpLib =
+                                                                                      LoadLibraryA(CRASHDUMP_LIB);
+D:\a\ddnetclientis\ddnetclientis\ddnet\src\base\crashdump.cpp                      33 	auto
+                                                                                      exception_log_file_path_func =
+                                                                                      (BOOL(APIENTRY *)(const WCHAR
+                                                                                      *))(GetProcAddress(pCrashdumpLib,
+                                                                                      CRASHDUMP_FN));
+D:\a\ddnetclientis\ddnetclientis\ddnet\src\base\thread.cpp                        102 		auto
+                                                                                      set_thread_description_function =
+                                                                                      reinterpret_cast<HRESULT(WINAPI
+                                                                                      *)(HANDLE, PCWSTR)>(GetProcAddress
+                                                                                      (kernel_base_handle,
+                                                                                      "SetThreadDescription"));
+D:\a\ddnetclientis\ddnetclientis\ddnet\src\engine\client\backend_egl.cpp          308 			(PFNEGLGETPLATFORMDISPLAYEXTPRO
+                                                                                      C)eglGetProcAddress("eglGetPlatfor
+                                                                                      mDisplayEXT");
+D:\a\ddnetclientis\ddnetclientis\ddnet\src\engine\client\discord.cpp               20 	void *pSdk =
+                                                                                      dlopen("discord_game_sdk.so",
+                                                                                      RTLD_NOW);
+D:\a\ddnetclientis\ddnetclientis\ddnet\src\engine\client\discord.cpp               25 	return
+                                                                                      (FDiscordCreate)dlsym(pSdk,
+                                                                                      "DiscordCreate");
+D:\a\ddnetclientis\ddnetclientis\ddnet\src\engine\external\glew\GL\eglew.h        167 EGLAPI __eglMustCastToProperFuncti
+                                                                                      onPointerType EGLAPIENTRY
+                                                                                      eglGetProcAddress (const char
+                                                                                      *procname);
+D:\a\ddnetclientis\ddnetclientis\ddnet\src\engine\external\glew\GL\glew.h       16887 typedef void (GLAPIENTRY *
+                                                                                      PFNGLVDPAUINITNVPROC) (const
+                                                                                      void* vdpDevice, const
+                                                                                      void*getProcAddress);
+D:\a\ddnetclientis\ddnetclientis\ddnet\src\engine\external\glew\GL\glew.h       18028 typedef void * (GLAPIENTRY *
+                                                                                      PFNGLGETPROCADDRESSREGALPROC)
+                                                                                      (const GLchar *name);
+D:\a\ddnetclientis\ddnetclientis\ddnet\src\engine\external\glew\GL\glew.h       18030 #define glGetProcAddressREGAL GLEW
+                                                                                      _GET_FUN(__glewGetProcAddressREGAL
+                                                                                      )
+D:\a\ddnetclientis\ddnetclientis\ddnet\src\engine\external\glew\GL\glew.h       22628 GLEW_FUN_EXPORT
+                                                                                      PFNGLGETPROCADDRESSREGALPROC
+                                                                                      __glewGetProcAddressREGAL;
+D:\a\ddnetclientis\ddnetclientis\ddnet\src\engine\external\glew\GL\glxew.h        332 extern void ( * glXGetProcAddress
+                                                                                      (const GLubyte *procName)) (void);
+D:\a\ddnetclientis\ddnetclientis\ddnet\src\engine\external\glew\GL\glxew.h        482 extern void ( *
+                                                                                      glXGetProcAddressARB (const
+                                                                                      GLubyte *procName)) (void);
+D:\a\ddnetclientis\ddnetclientis\ddnet\src\engine\external\glew\glew.c             47  * wglGetProcAddress won't be
+                                                                                      declared. It will instead be
+                                                                                      implicitly declared,
+D:\a\ddnetclientis\ddnetclientis\ddnet\src\engine\external\glew\glew.c             64    libRegal.so
+                                                                                      glGetProcAddressREGAL for looking
+                                                                                      up
+D:\a\ddnetclientis\ddnetclientis\ddnet\src\engine\external\glew\glew.c             67 #  undef glGetProcAddressREGAL
+D:\a\ddnetclientis\ddnetclientis\ddnet\src\engine\external\glew\glew.c             69 extern void *  __stdcall
+                                                                                      glGetProcAddressREGAL(const
+                                                                                      GLchar *name);
+D:\a\ddnetclientis\ddnetclientis\ddnet\src\engine\external\glew\glew.c             70 static void * (__stdcall *
+                                                                                      regalGetProcAddress) (const
+                                                                                      GLchar *) = glGetProcAddressREGAL;
+D:\a\ddnetclientis\ddnetclientis\ddnet\src\engine\external\glew\glew.c             72 extern void *
+                                                                                      glGetProcAddressREGAL(const
+                                                                                      GLchar *name);
+D:\a\ddnetclientis\ddnetclientis\ddnet\src\engine\external\glew\glew.c             73 static void *
+                                                                                      (*regalGetProcAddress) (const
+                                                                                      GLchar *) = glGetProcAddressREGAL;
+D:\a\ddnetclientis\ddnetclientis\ddnet\src\engine\external\glew\glew.c             75 #  define glGetProcAddressREGAL GL
+                                                                                      EW_GET_FUN(__glewGetProcAddressREG
+                                                                                      AL)
+D:\a\ddnetclientis\ddnetclientis\ddnet\src\engine\external\glew\glew.c             82 void* dlGetProcAddress (const
+                                                                                      GLubyte* name)
+D:\a\ddnetclientis\ddnetclientis\ddnet\src\engine\external\glew\glew.c             89     if ((h = dlopen(NULL,
+                                                                                      RTLD_LAZY | RTLD_LOCAL)) == NULL)
+                                                                                      return NULL;
+D:\a\ddnetclientis\ddnetclientis\ddnet\src\engine\external\glew\glew.c             90     gpa = dlsym(h,
+                                                                                      "glXGetProcAddress");
+D:\a\ddnetclientis\ddnetclientis\ddnet\src\engine\external\glew\glew.c             96     return dlsym(h, (const
+                                                                                      char*)name);
+D:\a\ddnetclientis\ddnetclientis\ddnet\src\engine\external\glew\glew.c            109 void* NSGLGetProcAddress (const
+                                                                                      GLubyte *name)
+D:\a\ddnetclientis\ddnetclientis\ddnet\src\engine\external\glew\glew.c            115     image = dlopen("/System/Librar
+                                                                                      y/Frameworks/OpenGL.framework/Vers
+                                                                                      ions/Current/OpenGL", RTLD_LAZY);
+D:\a\ddnetclientis\ddnetclientis\ddnet\src\engine\external\glew\glew.c            118   addr = dlsym(image, (const
+                                                                                      char*)name);
+D:\a\ddnetclientis\ddnetclientis\ddnet\src\engine\external\glew\glew.c            121   return dlGetProcAddress( name
+                                                                                      ); // try next for glx symbols
+D:\a\ddnetclientis\ddnetclientis\ddnet\src\engine\external\glew\glew.c            130 void* NSGLGetProcAddress (const
+                                                                                      GLubyte *name)
+D:\a\ddnetclientis\ddnetclientis\ddnet\src\engine\external\glew\glew.c            150   return dlGetProcAddress( name
+                                                                                      ); // try next for glx symbols
+D:\a\ddnetclientis\ddnetclientis\ddnet\src\engine\external\glew\glew.c            159  * Define glewGetProcAddress.
+D:\a\ddnetclientis\ddnetclientis\ddnet\src\engine\external\glew\glew.c            162 #  define
+                                                                                      glewGetProcAddress(name)
+                                                                                      regalGetProcAddress((const GLchar
+                                                                                      *)name)
+D:\a\ddnetclientis\ddnetclientis\ddnet\src\engine\external\glew\glew.c            164 #  define
+                                                                                      glewGetProcAddress(name)
+                                                                                      OSMesaGetProcAddress((const char
+                                                                                      *)name)
+D:\a\ddnetclientis\ddnetclientis\ddnet\src\engine\external\glew\glew.c            166 #  define
+                                                                                      glewGetProcAddress(name)
+                                                                                      eglGetProcAddress((const char
+                                                                                      *)name)
+D:\a\ddnetclientis\ddnetclientis\ddnet\src\engine\external\glew\glew.c            168 #  define
+                                                                                      glewGetProcAddress(name)
+                                                                                      wglGetProcAddress((LPCSTR)name)
+D:\a\ddnetclientis\ddnetclientis\ddnet\src\engine\external\glew\glew.c            170 #  define
+                                                                                      glewGetProcAddress(name)
+                                                                                      NSGLGetProcAddress(name)
+D:\a\ddnetclientis\ddnetclientis\ddnet\src\engine\external\glew\glew.c            172 #  define
+                                                                                      glewGetProcAddress(name)
+                                                                                      dlGetProcAddress(name)
+D:\a\ddnetclientis\ddnetclientis\ddnet\src\engine\external\glew\glew.c            174 #  define
+                                                                                      glewGetProcAddress(name) NULL /*
+                                                                                      TODO */
+D:\a\ddnetclientis\ddnetclientis\ddnet\src\engine\external\glew\glew.c            176 #  define
+                                                                                      glewGetProcAddress(name) NULL /*
+                                                                                      TODO */
+D:\a\ddnetclientis\ddnetclientis\ddnet\src\engine\external\glew\glew.c            178 #  define
+                                                                                      glewGetProcAddress(name)
+                                                                                      (*glXGetProcAddressARB)(name)
+D:\a\ddnetclientis\ddnetclientis\ddnet\src\engine\external\glew\glew.c           3091 PFNGLGETPROCADDRESSREGALPROC
+                                                                                      __glewGetProcAddressREGAL = NULL;
+D:\a\ddnetclientis\ddnetclientis\ddnet\src\engine\external\glew\glew.c           9258   r = ((glCopyTexSubImage3D = (PFN
+                                                                                      GLCOPYTEXSUBIMAGE3DPROC)glewGetPro
+                                                                                      cAddress((const
+                                                                                      GLubyte*)"glCopyTexSubImage3D"))
+                                                                                      == NULL) || r;
+D:\a\ddnetclientis\ddnetclientis\ddnet\src\engine\external\glew\glew.c           9259   r = ((glDrawRangeElements = (PFN
+                                                                                      GLDRAWRANGEELEMENTSPROC)glewGetPro
+                                                                                      cAddress((const
+                                                                                      GLubyte*)"glDrawRangeElements"))
+                                                                                      == NULL) || r;
+D:\a\ddnetclientis\ddnetclientis\ddnet\src\engine\external\glew\glew.c           9260   r = ((glTexImage3D = (PFNGLTEXIM
+                                                                                      AGE3DPROC)glewGetProcAddress((cons
+                                                                                      t GLubyte*)"glTexImage3D")) ==
+                                                                                      NULL) || r;
+D:\a\ddnetclientis\ddnetclientis\ddnet\src\engine\external\glew\glew.c           9261   r = ((glTexSubImage3D = (PFNGLTE
+                                                                                      XSUBIMAGE3DPROC)glewGetProcAddress
+                                                                                      ((const
+                                                                                      GLubyte*)"glTexSubImage3D")) ==
+                                                                                      NULL) || r;
+D:\a\ddnetclientis\ddnetclientis\ddnet\src\engine\external\glew\glew.c           9274   r = ((glActiveTexture = (PFNGLAC
+                                                                                      TIVETEXTUREPROC)glewGetProcAddress
+                                                                                      ((const
+                                                                                      GLubyte*)"glActiveTexture")) ==
+                                                                                      NULL) || r;
+D:\a\ddnetclientis\ddnetclientis\ddnet\src\engine\external\glew\glew.c           9275   r = ((glClientActiveTexture = (P
+                                                                                      FNGLCLIENTACTIVETEXTUREPROC)glewGe
+                                                                                      tProcAddress((const GLubyte*)"glCl
+                                                                                      ientActiveTexture")) == NULL) ||
+                                                                                      r;
+D:\a\ddnetclientis\ddnetclientis\ddnet\src\engine\external\glew\glew.c           9276   r = ((glCompressedTexImage1D = (
+                                                                                      PFNGLCOMPRESSEDTEXIMAGE1DPROC)glew
+                                                                                      GetProcAddress((const GLubyte*)"gl
+                                                                                      CompressedTexImage1D")) == NULL)
+                                                                                      || r;
+D:\a\ddnetclientis\ddnetclientis\ddnet\src\engine\external\glew\glew.c           9277   r = ((glCompressedTexImage2D = (
+                                                                                      PFNGLCOMPRESSEDTEXIMAGE2DPROC)glew
+                                                                                      GetProcAddress((const GLubyte*)"gl
+                                                                                      CompressedTexImage2D")) == NULL)
+                                                                                      || r;
+D:\a\ddnetclientis\ddnetclientis\ddnet\src\engine\external\glew\glew.c           9278   r = ((glCompressedTexImage3D = (
+                                                                                      PFNGLCOMPRESSEDTEXIMAGE3DPROC)glew
+                                                                                      GetProcAddress((const GLubyte*)"gl
+                                                                                      CompressedTexImage3D")) == NULL)
+                                                                                      || r;
+D:\a\ddnetclientis\ddnetclientis\ddnet\src\engine\external\glew\glew.c           9279   r = ((glCompressedTexSubImage1D
+                                                                                      = (PFNGLCOMPRESSEDTEXSUBIMAGE1DPRO
+                                                                                      C)glewGetProcAddress((const GLubyt
+                                                                                      e*)"glCompressedTexSubImage1D"))
+                                                                                      == NULL) || r;
+D:\a\ddnetclientis\ddnetclientis\ddnet\src\engine\external\glew\glew.c           9280   r = ((glCompressedTexSubImage2D
+                                                                                      = (PFNGLCOMPRESSEDTEXSUBIMAGE2DPRO
+                                                                                      C)glewGetProcAddress((const GLubyt
+                                                                                      e*)"glCompressedTexSubImage2D"))
+                                                                                      == NULL) || r;
+D:\a\ddnetclientis\ddnetclientis\ddnet\src\engine\external\glew\glew.c           9281   r = ((glCompressedTexSubImage3D
+                                                                                      = (PFNGLCOMPRESSEDTEXSUBIMAGE3DPRO
+                                                                                      C)glewGetProcAddress((const GLubyt
+                                                                                      e*)"glCompressedTexSubImage3D"))
+                                                                                      == NULL) || r;
+D:\a\ddnetclientis\ddnetclientis\ddnet\src\engine\external\glew\glew.c           9282   r = ((glGetCompressedTexImage =
+                                                                                      (PFNGLGETCOMPRESSEDTEXIMAGEPROC)gl
+                                                                                      ewGetProcAddress((const GLubyte*)"
+                                                                                      glGetCompressedTexImage")) ==
+                                                                                      NULL) || r;
+D:\a\ddnetclientis\ddnetclientis\ddnet\src\engine\external\glew\glew.c           9283   r = ((glLoadTransposeMatrixd = (
+                                                                                      PFNGLLOADTRANSPOSEMATRIXDPROC)glew
+                                                                                      GetProcAddress((const GLubyte*)"gl
+                                                                                      LoadTransposeMatrixd")) == NULL)
+                                                                                      || r;
+D:\a\ddnetclientis\ddnetclientis\ddnet\src\engine\external\glew\glew.c           9284   r = ((glLoadTransposeMatrixf = (
+                                                                                      PFNGLLOADTRANSPOSEMATRIXFPROC)glew
+                                                                                      GetProcAddress((const GLubyte*)"gl
+                                                                                      LoadTransposeMatrixf")) == NULL)
+                                                                                      || r;
+D:\a\ddnetclientis\ddnetclientis\ddnet\src\engine\external\glew\glew.c           9285   r = ((glMultTransposeMatrixd = (
+                                                                                      PFNGLMULTTRANSPOSEMATRIXDPROC)glew
+                                                                                      GetProcAddress((const GLubyte*)"gl
+                                                                                      MultTransposeMatrixd")) == NULL)
+                                                                                      || r;
+D:\a\ddnetclientis\ddnetclientis\ddnet\src\engine\external\glew\glew.c           9286   r = ((glMultTransposeMatrixf = (
+                                                                                      PFNGLMULTTRANSPOSEMATRIXFPROC)glew
+                                                                                      GetProcAddress((const GLubyte*)"gl
+                                                                                      MultTransposeMatrixf")) == NULL)
+                                                                                      || r;
+D:\a\ddnetclientis\ddnetclientis\ddnet\src\engine\external\glew\glew.c           9287   r = ((glMultiTexCoord1d = (PFNGL
+                                                                                      MULTITEXCOORD1DPROC)glewGetProcAdd
+                                                                                      ress((const
+                                                                                      GLubyte*)"glMultiTexCoord1d")) ==
+                                                                                      NULL) || r;
+D:\a\ddnetclientis\ddnetclientis\ddnet\src\engine\external\glew\glew.c           9288   r = ((glMultiTexCoord1dv = (PFNG
+                                                                                      LMULTITEXCOORD1DVPROC)glewGetProcA
+                                                                                      ddress((const
+                                                                                      GLubyte*)"glMultiTexCoord1dv"))
+                                                                                      == NULL) || r;
+D:\a\ddnetclientis\ddnetclientis\ddnet\src\engine\external\glew\glew.c           9289   r = ((glMultiTexCoord1f = (PFNGL
+                                                                                      MULTITEXCOORD1FPROC)glewGetProcAdd
+                                                                                      ress((const
+                                                                                      GLubyte*)"glMultiTexCoord1f")) ==
+                                                                                      NULL) || r;
+D:\a\ddnetclientis\ddnetclientis\ddnet\src\engine\external\glew\glew.c           9290   r = ((glMultiTexCoord1fv = (PFNG
+                                                                                      LMULTITEXCOORD1FVPROC)glewGetProcA
+                                                                                      ddress((const
+                                                                                      GLubyte*)"glMultiTexCoord1fv"))
+                                                                                      == NULL) || r;
+D:\a\ddnetclientis\ddnetclientis\ddnet\src\engine\external\glew\glew.c           9291   r = ((glMultiTexCoord1i = (PFNGL
+                                                                                      MULTITEXCOORD1IPROC)glewGetProcAdd
+                                                                                      ress((const
+                                                                                      GLubyte*)"glMultiTexCoord1i")) ==
+                                                                                      NULL) || r;
+D:\a\ddnetclientis\ddnetclientis\ddnet\src\engine\external\glew\glew.c           9292   r = ((glMultiTexCoord1iv = (PFNG
+                                                                                      LMULTITEXCOORD1IVPROC)glewGetProcA
+                                                                                      ddress((const
+                                                                                      GLubyte*)"glMultiTexCoord1iv"))
+                                                                                      == NULL) || r;
+D:\a\ddnetclientis\ddnetclientis\ddnet\src\engine\external\glew\glew.c           9293   r = ((glMultiTexCoord1s = (PFNGL
+                                                                                      MULTITEXCOORD1SPROC)glewGetProcAdd
+                                                                                      ress((const
+                                                                                      GLubyte*)"glMultiTexCoord1s")) ==
+                                                                                      NULL) || r;
+D:\a\ddnetclientis\ddnetclientis\ddnet\src\engine\external\glew\glew.c           9294   r = ((glMultiTexCoord1sv = (PFNG
+                                                                                      LMULTITEXCOORD1SVPROC)glewGetProcA
+                                                                                      ddress((const
+                                                                                      GLubyte*)"glMultiTexCoord1sv"))
+                                                                                      == NULL) || r;
+D:\a\ddnetclientis\ddnetclientis\ddnet\src\engine\external\glew\glew.c           9295   r = ((glMultiTexCoord2d = (PFNGL
+                                                                                      MULTITEXCOORD2DPROC)glewGetProcAdd
+                                                                                      ress((const
+                                                                                      GLubyte*)"glMultiTexCoord2d")) ==
+                                                                                      NULL) || r;
+D:\a\ddnetclientis\ddnetclientis\ddnet\src\engine\external\glew\glew.c           9296   r = ((glMultiTexCoord2dv = (PFNG
+                                                                                      LMULTITEXCOORD2DVPROC)glewGetProcA
+                                                                                      ddress((const
+                                                                                      GLubyte*)"glMultiTexCoord2dv"))
+                                                                                      == NULL) || r;
+D:\a\ddnetclientis\ddnetclientis\ddnet\src\engine\external\glew\glew.c           9297   r = ((glMultiTexCoord2f = (PFNGL
+                                                                                      MULTITEXCOORD2FPROC)glewGetProcAdd
+                                                                                      ress((const
+                                                                                      GLubyte*)"glMultiTexCoord2f")) ==
+                                                                                      NULL) || r;
+D:\a\ddnetclientis\ddnetclientis\ddnet\src\engine\external\glew\glew.c           9298   r = ((glMultiTexCoord2fv = (PFNG
+                                                                                      LMULTITEXCOORD2FVPROC)glewGetProcA
+                                                                                      ddress((const
+                                                                                      GLubyte*)"glMultiTexCoord2fv"))
+                                                                                      == NULL) || r;
+D:\a\ddnetclientis\ddnetclientis\ddnet\src\engine\external\glew\glew.c           9299   r = ((glMultiTexCoord2i = (PFNGL
+                                                                                      MULTITEXCOORD2IPROC)glewGetProcAdd
+                                                                                      ress((const
+                                                                                      GLubyte*)"glMultiTexCoord2i")) ==
+                                                                                      NULL) || r;
+D:\a\ddnetclientis\ddnetclientis\ddnet\src\engine\external\glew\glew.c           9300   r = ((glMultiTexCoord2iv = (PFNG
+                                                                                      LMULTITEXCOORD2IVPROC)glewGetProcA
+                                                                                      ddress((const
+                                                                                      GLubyte*)"glMultiTexCoord2iv"))
+                                                                                      == NULL) || r;
+D:\a\ddnetclientis\ddnetclientis\ddnet\src\engine\external\glew\glew.c           9301   r = ((glMultiTexCoord2s = (PFNGL
+                                                                                      MULTITEXCOORD2SPROC)glewGetProcAdd
+                                                                                      ress((const
+                                                                                      GLubyte*)"glMultiTexCoord2s")) ==
+                                                                                      NULL) || r;
+D:\a\ddnetclientis\ddnetclientis\ddnet\src\engine\external\glew\glew.c           9302   r = ((glMultiTexCoord2sv = (PFNG
+                                                                                      LMULTITEXCOORD2SVPROC)glewGetProcA
+                                                                                      ddress((const
+                                                                                      GLubyte*)"glMultiTexCoord2sv"))
+                                                                                      == NULL) || r;
+D:\a\ddnetclientis\ddnetclientis\ddnet\src\engine\external\glew\glew.c           9303   r = ((glMultiTexCoord3d = (PFNGL
+                                                                                      MULTITEXCOORD3DPROC)glewGetProcAdd
+                                                                                      ress((const
+                                                                                      GLubyte*)"glMultiTexCoord3d")) ==
+                                                                                      NULL) || r;
+D:\a\ddnetclientis\ddnetclientis\ddnet\src\engine\external\glew\glew.c           9304   r = ((glMultiTexCoord3dv = (PFNG
+                                                                                      LMULTITEXCOORD3DVPROC)glewGetProcA
+                                                                                      ddress((const
+                                                                                      GLubyte*)"glMultiTexCoord3dv"))
+                                                                                      == NULL) || r;
+D:\a\ddnetclientis\ddnetclientis\ddnet\src\engine\external\glew\glew.c           9305   r = ((glMultiTexCoord3f = (PFNGL
+                                                                                      MULTITEXCOORD3FPROC)glewGetProcAdd
+                                                                                      ress((const
+                                                                                      GLubyte*)"glMultiTexCoord3f")) ==
+                                                                                      NULL) || r;
+D:\a\ddnetclientis\ddnetclientis\ddnet\src\engine\external\glew\glew.c           9306   r = ((glMultiTexCoord3fv = (PFNG
+                                                                                      LMULTITEXCOORD3FVPROC)glewGetProcA
+                                                                                      ddress((const
+                                                                                      GLubyte*)"glMultiTexCoord3fv"))
+                                                                                      == NULL) || r;
+D:\a\ddnetclientis\ddnetclientis\ddnet\src\engine\external\glew\glew.c           9307   r = ((glMultiTexCoord3i = (PFNGL
+                                                                                      MULTITEXCOORD3IPROC)glewGetProcAdd
+                                                                                      ress((const
+                                                                                      GLubyte*)"glMultiTexCoord3i")) ==
+                                                                                      NULL) || r;
+D:\a\ddnetclientis\ddnetclientis\ddnet\src\engine\external\glew\glew.c           9308   r = ((glMultiTexCoord3iv = (PFNG
+                                                                                      LMULTITEXCOORD3IVPROC)glewGetProcA
+                                                                                      ddress((const
+                                                                                      GLubyte*)"glMultiTexCoord3iv"))
+                                                                                      == NULL) || r;
+D:\a\ddnetclientis\ddnetclientis\ddnet\src\engine\external\glew\glew.c           9309   r = ((glMultiTexCoord3s = (PFNGL
+                                                                                      MULTITEXCOORD3SPROC)glewGetProcAdd
+                                                                                      ress((const
+                                                                                      GLubyte*)"glMultiTexCoord3s")) ==
+                                                                                      NULL) || r;
+D:\a\ddnetclientis\ddnetclientis\ddnet\src\engine\external\glew\glew.c           9310   r = ((glMultiTexCoord3sv = (PFNG
+                                                                                      LMULTITEXCOORD3SVPROC)glewGetProcA
+                                                                                      ddress((const
+                                                                                      GLubyte*)"glMultiTexCoord3sv"))
+                                                                                      == NULL) || r;
+D:\a\ddnetclientis\ddnetclientis\ddnet\src\engine\external\glew\glew.c           9311   r = ((glMultiTexCoord4d = (PFNGL
+                                                                                      MULTITEXCOORD4DPROC)glewGetProcAdd
+                                                                                      ress((const
+                                                                                      GLubyte*)"glMultiTexCoord4d")) ==
+                                                                                      NULL) || r;
+D:\a\ddnetclientis\ddnetclientis\ddnet\src\engine\external\glew\glew.c           9312   r = ((glMultiTexCoord4dv = (PFNG
+                                                                                      LMULTITEXCOORD4DVPROC)glewGetProcA
+                                                                                      ddress((const
+                                                                                      GLubyte*)"glMultiTexCoord4dv"))
+                                                                                      == NULL) || r;
+D:\a\ddnetclientis\ddnetclientis\ddnet\src\engine\external\glew\glew.c           9313   r = ((glMultiTexCoord4f = (PFNGL
+                                                                                      MULTITEXCOORD4FPROC)glewGetProcAdd
+                                                                                      ress((const
+                                                                                      GLubyte*)"glMultiTexCoord4f")) ==
+                                                                                      NULL) || r;
+D:\a\ddnetclientis\ddnetclientis\ddnet\src\engine\external\glew\glew.c           9314   r = ((glMultiTexCoord4fv = (PFNG
+                                                                                      LMULTITEXCOORD4FVPROC)glewGetProcA
+                                                                                      ddress((const
+                                                                                      GLubyte*)"glMultiTexCoord4fv"))
+                                                                                      == NULL) || r;
+D:\a\ddnetclientis\ddnetclientis\ddnet\src\engine\external\glew\glew.c           9315   r = ((glMultiTexCoord4i = (PFNGL
+                                                                                      MULTITEXCOORD4IPROC)glewGetProcAdd
+                                                                                      ress((const
+                                                                                      GLubyte*)"glMultiTexCoord4i")) ==
+                                                                                      NULL) || r;
+D:\a\ddnetclientis\ddnetclientis\ddnet\src\engine\external\glew\glew.c           9316   r = ((glMultiTexCoord4iv = (PFNG
+                                                                                      LMULTITEXCOORD4IVPROC)glewGetProcA
+                                                                                      ddress((const
+                                                                                      GLubyte*)"glMultiTexCoord4iv"))
+                                                                                      == NULL) || r;
+D:\a\ddnetclientis\ddnetclientis\ddnet\src\engine\external\glew\glew.c           9317   r = ((glMultiTexCoord4s = (PFNGL
+                                                                                      MULTITEXCOORD4SPROC)glewGetProcAdd
+                                                                                      ress((const
+                                                                                      GLubyte*)"glMultiTexCoord4s")) ==
+                                                                                      NULL) || r;
+D:\a\ddnetclientis\ddnetclientis\ddnet\src\engine\external\glew\glew.c           9318   r = ((glMultiTexCoord4sv = (PFNG
+                                                                                      LMULTITEXCOORD4SVPROC)glewGetProcA
+                                                                                      ddress((const
+                                                                                      GLubyte*)"glMultiTexCoord4sv"))
+                                                                                      == NULL) || r;
+D:\a\ddnetclientis\ddnetclientis\ddnet\src\engine\external\glew\glew.c           9319   r = ((glSampleCoverage = (PFNGLS
+                                                                                      AMPLECOVERAGEPROC)glewGetProcAddre
+                                                                                      ss((const
+                                                                                      GLubyte*)"glSampleCoverage")) ==
+                                                                                      NULL) || r;
+D:\a\ddnetclientis\ddnetclientis\ddnet\src\engine\external\glew\glew.c           9332   r = ((glBlendColor = (PFNGLBLEND
+                                                                                      COLORPROC)glewGetProcAddress((cons
+                                                                                      t GLubyte*)"glBlendColor")) ==
+                                                                                      NULL) || r;
+D:\a\ddnetclientis\ddnetclientis\ddnet\src\engine\external\glew\glew.c           9333   r = ((glBlendEquation = (PFNGLBL
+                                                                                      ENDEQUATIONPROC)glewGetProcAddress
+                                                                                      ((const
+                                                                                      GLubyte*)"glBlendEquation")) ==
+                                                                                      NULL) || r;
+D:\a\ddnetclientis\ddnetclientis\ddnet\src\engine\external\glew\glew.c           9334   r = ((glBlendFuncSeparate = (PFN
+                                                                                      GLBLENDFUNCSEPARATEPROC)glewGetPro
+                                                                                      cAddress((const
+                                                                                      GLubyte*)"glBlendFuncSeparate"))
+                                                                                      == NULL) || r;
+D:\a\ddnetclientis\ddnetclientis\ddnet\src\engine\external\glew\glew.c           9335   r = ((glFogCoordPointer = (PFNGL
+                                                                                      FOGCOORDPOINTERPROC)glewGetProcAdd
+                                                                                      ress((const
+                                                                                      GLubyte*)"glFogCoordPointer")) ==
+                                                                                      NULL) || r;
+D:\a\ddnetclientis\ddnetclientis\ddnet\src\engine\external\glew\glew.c           9336   r = ((glFogCoordd = (PFNGLFOGCOO
+                                                                                      RDDPROC)glewGetProcAddress((const
+                                                                                      GLubyte*)"glFogCoordd")) == NULL)
+                                                                                      || r;
+D:\a\ddnetclientis\ddnetclientis\ddnet\src\engine\external\glew\glew.c           9337   r = ((glFogCoorddv = (PFNGLFOGCO
+                                                                                      ORDDVPROC)glewGetProcAddress((cons
+                                                                                      t GLubyte*)"glFogCoorddv")) ==
+                                                                                      NULL) || r;
+D:\a\ddnetclientis\ddnetclientis\ddnet\src\engine\external\glew\glew.c           9338   r = ((glFogCoordf = (PFNGLFOGCOO
+                                                                                      RDFPROC)glewGetProcAddress((const
+                                                                                      GLubyte*)"glFogCoordf")) == NULL)
+                                                                                      || r;
+D:\a\ddnetclientis\ddnetclientis\ddnet\src\engine\external\glew\glew.c           9339   r = ((glFogCoordfv = (PFNGLFOGCO
+                                                                                      ORDFVPROC)glewGetProcAddress((cons
+                                                                                      t GLubyte*)"glFogCoordfv")) ==
+                                                                                      NULL) || r;
+
+
