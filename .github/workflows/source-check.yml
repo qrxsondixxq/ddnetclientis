@@ -24,6 +24,7 @@ jobs:
           Get-ChildItem ddnet -Recurse -File | Where-Object { $_.Name -in @('CMakeLists.txt','CMakePresets.json','Makefile') } | Select-Object -First 100 FullName | Out-String | Add-Content source-report.txt
           "=== Extension/plugin interface references ===" | Add-Content source-report.txt
           Get-ChildItem ddnet/src -Recurse -File -Include *.h,*.hpp,*.cpp,*.c | Select-String -Pattern 'LoadLibrary|GetProcAddress|dlopen|dlsym|plugin interface|plugin API|extension API' -SimpleMatch:$false | Select-Object -First 100 Path,LineNumber,Line | Format-Table -Wrap | Out-String | Add-Content source-report.txt
+      - uses: ilammy/msvc-dev-cmd@v1
       - name: Build official DDNet 20.4 client
         shell: pwsh
         run: |
