@@ -15,6 +15,8 @@ jobs:
         shell: pwsh
         run: |
           git clone --depth 1 https://github.com/ddnet/ddnet.git ddnet
+          git -C ddnet rev-parse HEAD | Out-File source-commit.txt
+          Get-Content ddnet/src/game/version.h | Out-File version.txt
           git ls-remote --tags --refs https://github.com/ddnet/ddnet.git | Select-String -Pattern '20[.]4|20_4|v20[.]4' | Out-File tags-20.4.txt
           "=== Source root ===" | Out-File source-report.txt
           Get-ChildItem ddnet -Force | Select-Object Name,Mode | Format-Table -AutoSize | Out-String | Add-Content source-report.txt
@@ -22,12 +24,20 @@ jobs:
           Get-ChildItem ddnet -Recurse -File | Where-Object { $_.Name -in @('CMakeLists.txt','CMakePresets.json','Makefile') } | Select-Object -First 100 FullName | Out-String | Add-Content source-report.txt
           "=== Extension/plugin interface references ===" | Add-Content source-report.txt
           Get-ChildItem ddnet/src -Recurse -File -Include *.h,*.hpp,*.cpp,*.c | Select-String -Pattern 'LoadLibrary|GetProcAddress|dlopen|dlsym|plugin interface|plugin API|extension API' -SimpleMatch:$false | Select-Object -First 100 Path,LineNumber,Line | Format-Table -Wrap | Out-String | Add-Content source-report.txt
+      - name: Build official DDNet 20.4 client
+        shell: pwsh
+        run: |
+          cmake -S ddnet -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCLIENT=ON -DSERVER=OFF -DTOOLS=OFF -DPREFER_BUNDLED_LIBS=ON -DVULKAN=OFF -DUPNP=OFF -DDISCORD=OFF -DVIDEORECORDER=OFF
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          cmake --build build --target DDNet --parallel 2
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          Get-ChildItem build -Recurse -Filter DDNet.exe | Select-Object FullName,Length | Format-Table -AutoSize | Out-String | Add-Content source-report.txt
       - name: Publish inspection report
         shell: pwsh
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add source-report.txt tags-20.4.txt
+          git add source-report.txt tags-20.4.txt source-commit.txt version.txt
           git commit -m "Add official DDNet source inspection report"
           git push
       - uses: actions/upload-artifact@v4
@@ -36,3 +46,6 @@ jobs:
           path: |
             source-report.txt
             tags-20.4.txt
+            source-commit.txt
+            version.txt
+            build/DDNet.exe
