@@ -39,6 +39,21 @@ jobs:
           cmake --build build --target game-client --parallel 2
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           Get-ChildItem build -Recurse -Include DDNet.exe,BestModify.dll | Select-Object FullName,Length | Format-Table -AutoSize | Out-String | Add-Content source-report.txt
+      - name: Stage and verify Windows package
+        shell: pwsh
+        run: |
+          $exe = Get-ChildItem build -Recurse -Filter DDNet.exe -File | Select-Object -First 1
+          if ($null -eq $exe) { throw "DDNet.exe was not produced" }
+          New-Item -ItemType Directory -Force -Path dist | Out-Null
+          Copy-Item $exe.FullName dist/DDNet.exe -Force
+          cl /nologo /LD /O2 /EHsc /std:c++17 /I ddnet/bestmodify ddnet/bestmodify/BestModify.cpp /link /OUT:dist/BestModify.dll
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          dumpbin /exports dist/BestModify.dll | Out-File dist/exports.txt
+          if ((Get-Content dist/exports.txt -Raw) -notmatch "BestModify_GetApi") { throw "BestModify_GetApi export missing" }
+          "Place DDNet.exe and BestModify.dll in the same folder. Press F10 in-game to open the menu." | Out-File dist/README.txt
+          Get-FileHash dist/DDNet.exe -Algorithm SHA256 | Format-List | Out-File dist/SHA256.txt
+          Get-FileHash dist/BestModify.dll -Algorithm SHA256 | Format-List | Out-File dist/SHA256.txt -Append
+          Get-ChildItem dist -File | Select-Object Name,Length | Format-Table -AutoSize | Out-String
       - name: Publish inspection report
         continue-on-error: true
         shell: pwsh
@@ -56,5 +71,4 @@ jobs:
             tags-20.4.txt
             source-commit.txt
             version.txt
-            build/DDNet.exe
-            build/BestModify.dll
+            dist/*
