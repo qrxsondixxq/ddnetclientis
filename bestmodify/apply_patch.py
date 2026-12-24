@@ -17,6 +17,7 @@ def replace_once(path, old, new):
     path.write_text(text.replace(old, new, 1), encoding="utf-8")
 
 # Place the plugin source and ABI header inside the checked-out DDNet tree.
+(root / "bestmodify").mkdir(parents=True, exist_ok=True)
 shutil.copy2(plugin_src / "BestModify.cpp", root / "bestmodify" / "BestModify.cpp")
 shutil.copy2(plugin_src / "BestModifyApi.h", root / "bestmodify" / "BestModifyApi.h")
 shutil.copy2(plugin_src / "BestModifyApi.h", root / "src/game/client/BestModifyApi.h")
