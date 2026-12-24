@@ -17,6 +17,8 @@ jobs:
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           git -C ddnet checkout 5f4f3ef403df957ff0387a18c91fbf9ebb4f2cb0
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          git -C ddnet submodule update --init --recursive
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           $version = Get-Content ddnet/src/game/version.h -Raw
           if ($version -notmatch 'GAME_RELEASE_VERSION_INTERNAL\s+20\.4') { throw "Source is not DDNet 20.4" }
       - uses: ilammy/msvc-dev-cmd@v1
