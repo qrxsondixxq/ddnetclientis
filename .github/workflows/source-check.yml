@@ -4,6 +4,8 @@ on:
     paths:
       - ".github/workflows/source-check.yml"
   workflow_dispatch:
+permissions:
+  contents: write
 jobs:
   inspect-official:
     runs-on: windows-latest
@@ -19,6 +21,14 @@ jobs:
           Get-ChildItem ddnet -Recurse -File | Where-Object { $_.Name -in @('CMakeLists.txt','CMakePresets.json','Makefile') } | Select-Object -First 100 FullName | Out-String | Add-Content source-report.txt
           "=== Extension/plugin interface references ===" | Add-Content source-report.txt
           Get-ChildItem ddnet/src -Recurse -File -Include *.h,*.hpp,*.cpp,*.c | Select-String -Pattern 'LoadLibrary|GetProcAddress|dlopen|dlsym|plugin interface|plugin API|extension API' -SimpleMatch:$false | Select-Object -First 100 Path,LineNumber,Line | Format-Table -Wrap | Out-String | Add-Content source-report.txt
+      - name: Publish inspection report
+        shell: pwsh
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add source-report.txt tags-20.4.txt
+          git commit -m "Add official DDNet source inspection report"
+          git push
       - uses: actions/upload-artifact@v4
         with:
           name: official-ddnet-source-report
