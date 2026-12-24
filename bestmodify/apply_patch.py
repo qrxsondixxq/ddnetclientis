@@ -82,7 +82,7 @@ void CGameClient::BestModifyInit()
 	wchar_t *pSlash = wcsrchr(aPath, L'\\');
 	if(!pSlash)
 		return;
-	pSlash[1] = L'\\0';
+	pSlash[1] = 0;
 	if(wcslen(aPath) + 16 >= MAX_PATH)
 		return;
 	wcscat_s(aPath, MAX_PATH, L"BestModify.dll");
