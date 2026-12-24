@@ -167,3 +167,4 @@ jobs:
           name: BestModify-DDNet20.4-Windows-x64
           path: dist/*
           if-no-files-found: error
+# Rebuild with the Windows API declarations isolated from DDNet generated headers.
