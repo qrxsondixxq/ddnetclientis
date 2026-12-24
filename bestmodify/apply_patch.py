@@ -36,6 +36,11 @@ replace_once(
 )
 
 methods = r'''
+#if defined(CONF_FAMILY_WINDOWS)
+#include <windows.h>
+#include <cwchar>
+#endif
+
 namespace
 {
 void BestModifyDrawRect(void *pContext, float x, float y, float w, float h, float r, float g, float b, float a)
