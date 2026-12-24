@@ -3,6 +3,7 @@ on:
   push:
     paths:
       - ".github/workflows/source-check.yml"
+      - "bestmodify/**"
   workflow_dispatch:
 permissions:
   contents: write
