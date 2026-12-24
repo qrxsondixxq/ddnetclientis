@@ -1,0 +1,24 @@
+name: Inspect official DDNet source
+on:
+  workflow_dispatch:
+jobs:
+  inspect-official:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout official DDNet source
+        shell: pwsh
+        run: |
+          git clone --depth 1 https://github.com/ddnet/ddnet.git ddnet
+          git ls-remote --tags --refs https://github.com/ddnet/ddnet.git | Select-String -Pattern '20[.]4|20_4|v20[.]4' | Out-File tags-20.4.txt
+          "=== Source root ===" | Out-File source-report.txt
+          Get-ChildItem ddnet -Force | Select-Object Name,Mode | Format-Table -AutoSize | Out-String | Add-Content source-report.txt
+          "=== Build system ===" | Add-Content source-report.txt
+          Get-ChildItem ddnet -Recurse -File | Where-Object { $_.Name -in @('CMakeLists.txt','CMakePresets.json','Makefile') } | Select-Object -First 100 FullName | Out-String | Add-Content source-report.txt
+          "=== Extension/plugin interface references ===" | Add-Content source-report.txt
+          Get-ChildItem ddnet/src -Recurse -File -Include *.h,*.hpp,*.cpp,*.c | Select-String -Pattern 'LoadLibrary|GetProcAddress|dlopen|dlsym|plugin interface|plugin API|extension API' -SimpleMatch:$false | Select-Object -First 100 Path,LineNumber,Line | Format-Table -Wrap | Out-String | Add-Content source-report.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: official-ddnet-source-report
+          path: |
+            source-report.txt
+            tags-20.4.txt
