@@ -1,5 +1,8 @@
 name: Inspect official DDNet source
 on:
+  push:
+    paths:
+      - ".github/workflows/source-check.yml"
   workflow_dispatch:
 jobs:
   inspect-official:
