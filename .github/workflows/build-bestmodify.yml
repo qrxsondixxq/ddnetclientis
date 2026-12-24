@@ -34,13 +34,17 @@ jobs:
             return $Text.Replace($Old, $New)
           }
           $s = Replace-Once $s '#include "gameclient.h"' '#include "gameclient.h"' "Keep platform headers after DDNet headers"
-          $s = Replace-Once $s '#include <limits>' ('#include <limits>' + $nl + $nl + '#ifdef _WIN32' + $nl + '#define WIN32_LEAN_AND_MEAN' + $nl + '#define NOMINMAX' + $nl + '#include <windows.h>' + $nl + '#endif') "Windows include after project headers"
+          $s = Replace-Once $s '#include <limits>' '#include <limits>' "Avoid Windows header in client translation unit"
           $globals = @'
           #if defined(_WIN32)
+          using TBestModifyModule = void *;
+          extern "C" __declspec(dllimport) TBestModifyModule __stdcall LoadLibraryW(const wchar_t *);
+          extern "C" __declspec(dllimport) void *__stdcall GetProcAddress(TBestModifyModule, const char *);
+          extern "C" __declspec(dllimport) int __stdcall FreeLibrary(TBestModifyModule);
           using TBestModifyGetText = const char *(*)();
           using TBestModifyGetEnabled = int (*)();
           using TBestModifyToggle = void (*)();
-          static HMODULE gs_BestModifyModule = nullptr;
+          static TBestModifyModule gs_BestModifyModule = nullptr;
           static TBestModifyGetText gs_BestModifyGetName = nullptr;
           static TBestModifyGetEnabled gs_BestModifyGetEnabled = nullptr;
           static TBestModifyToggle gs_BestModifyToggle = nullptr;
