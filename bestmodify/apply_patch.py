@@ -67,7 +67,7 @@ bool BestModifyButton(void *pContext, uint32_t Id, const char *pText, float x, f
 	pClient->Graphics()->DrawRect(x, y, w, h,
 		Hovered ? ColorRGBA(0.16f, 0.34f, 0.52f, 1.0f) : ColorRGBA(0.10f, 0.16f, 0.23f, 1.0f),
 		IGraphics::CORNER_ALL, 3.0f);
-	const bool Clicked = pClient->Ui()->DoButtonLogic(reinterpret_cast<const void *>(static_cast<uintptr_t>(Id)), 0, &Rect, 0) != 0;
+	const bool Clicked = pClient->Ui()->DoButtonLogic(reinterpret_cast<const void *>(static_cast<uintptr_t>(Id)), 0, &Rect, BUTTONFLAG_LEFT) != 0;
 	pClient->Ui()->DoLabel(&Rect, pText, 14.0f, TEXTALIGN_MC);
 	return Clicked;
 }
