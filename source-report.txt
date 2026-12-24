@@ -461,8 +461,9 @@ D:\a\ddnetclientis\ddnetclientis\ddnet\src\engine\external\glew\glew.c          
 
 
 
-FullName                                          Length
---------                                          ------
-D:\a\ddnetclientis\ddnetclientis\build\DDNet.exe 4517888
+FullName                                               Length
+--------                                               ------
+D:\a\ddnetclientis\ddnetclientis\build\BestModify.dll   10752
+D:\a\ddnetclientis\ddnetclientis\build\DDNet.exe      4519424
 
 
