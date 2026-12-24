@@ -19,8 +19,9 @@ def replace_once(path, old, new):
 # Place the plugin source and ABI header inside the checked-out DDNet tree.
 shutil.copy2(plugin_src / "BestModify.cpp", root / "bestmodify" / "BestModify.cpp")
 shutil.copy2(plugin_src / "BestModifyApi.h", root / "bestmodify" / "BestModifyApi.h")
+shutil.copy2(plugin_src / "BestModifyApi.h", root / "src/game/client/BestModifyApi.h")
 
-replace_once(hdr, '#include "render.h"', '#include "render.h"\n#include "bestmodify/BestModifyApi.h"')
+replace_once(hdr, '#include "render.h"', '#include "render.h"\n#include "BestModifyApi.h"')
 replace_once(
     hdr,
     'private:\n\tstd::vector<class CComponent *> m_vpAll;',
