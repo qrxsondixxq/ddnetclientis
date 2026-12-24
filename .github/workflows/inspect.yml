@@ -1,0 +1,23 @@
+name: Inspect source archives
+on:
+  workflow_dispatch:
+jobs:
+  inspect:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract and inspect
+        shell: pwsh
+        run: |
+          Expand-Archive -LiteralPath aunixneed.zip -DestinationPath aunix -Force
+          Expand-Archive -LiteralPath defaultclient.zip -DestinationPath defaultclient -Force
+          "=== Aunix top-level ===" | Out-File inventory.txt
+          Get-ChildItem aunix -Force | Select-Object Mode,Length,Name | Format-Table -AutoSize | Out-String | Add-Content inventory.txt
+          "=== Default client top-level ===" | Add-Content inventory.txt
+          Get-ChildItem defaultclient -Force | Select-Object Mode,Length,Name | Format-Table -AutoSize | Out-String | Add-Content inventory.txt
+          "=== Build files ===" | Add-Content inventory.txt
+          Get-ChildItem aunix,defaultclient -Recurse -File -Include CMakeLists.txt,Makefile,*.sln,*.vcxproj,README*,BUILDING* | Select-Object -First 100 FullName | Out-String | Add-Content inventory.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: source-inventory
+          path: inventory.txt
