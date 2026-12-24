@@ -33,7 +33,8 @@ jobs:
             if (-not $Text.Contains($Old)) { throw "Patch anchor missing: $Label" }
             return $Text.Replace($Old, $New)
           }
-          $s = Replace-Once $s '#include "gameclient.h"' ('#include "gameclient.h"' + $nl + $nl + '#ifdef _WIN32' + $nl + '#include <windows.h>' + $nl + '#endif') "Windows include"
+          $s = Replace-Once $s '#include "gameclient.h"' '#include "gameclient.h"' "Keep platform headers after DDNet headers"
+          $s = Replace-Once $s '#include <limits>' ('#include <limits>' + $nl + $nl + '#ifdef _WIN32' + $nl + '#define WIN32_LEAN_AND_MEAN' + $nl + '#define NOMINMAX' + $nl + '#include <windows.h>' + $nl + '#endif') "Windows include after project headers"
           $globals = @'
           #if defined(_WIN32)
           using TBestModifyGetText = const char *(*)();
