@@ -1,5 +1,8 @@
 name: Inspect source archives
 on:
+  push:
+    paths:
+      - ".github/workflows/inspect.yml"
   workflow_dispatch:
 jobs:
   inspect:
