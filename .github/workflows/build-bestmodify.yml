@@ -1,0 +1,162 @@
+name: Build BestModify DLL and DDNet client
+on:
+  push:
+    paths:
+      - ".github/workflows/build-bestmodify.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout DDNet 20.4 source
+        shell: pwsh
+        run: |
+          git clone --no-checkout --recursive https://github.com/ddnet/ddnet.git ddnet
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          git -C ddnet checkout 5f4f3ef403df957ff0387a18c91fbf9ebb4f2cb0
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $version = Get-Content ddnet/src/game/version.h -Raw
+          if ($version -notmatch 'GAME_RELEASE_VERSION_INTERNAL\s+20\.4') { throw "Source is not DDNet 20.4" }
+      - uses: ilammy/msvc-dev-cmd@v1
+      - name: Add explicit BestModify plugin interface and menu
+        shell: pwsh
+        run: |
+          $file = "ddnet/src/game/client/gameclient.cpp"
+          $s = Get-Content $file -Raw
+          $nl = [Environment]::NewLine
+          $tab = [string][char]9
+          function Replace-Once([string]$Text, [string]$Old, [string]$New, [string]$Label) {
+            if (-not $Text.Contains($Old)) { throw "Patch anchor missing: $Label" }
+            return $Text.Replace($Old, $New)
+          }
+          $s = Replace-Once $s '#include "gameclient.h"' ('#include "gameclient.h"' + $nl + $nl + '#ifdef _WIN32' + $nl + '#include <windows.h>' + $nl + '#endif') "Windows include"
+          $globals = @'
+          #if defined(_WIN32)
+          using TBestModifyGetText = const char *(*)();
+          using TBestModifyGetEnabled = int (*)();
+          using TBestModifyToggle = void (*)();
+          static HMODULE gs_BestModifyModule = nullptr;
+          static TBestModifyGetText gs_BestModifyGetName = nullptr;
+          static TBestModifyGetEnabled gs_BestModifyGetEnabled = nullptr;
+          static TBestModifyToggle gs_BestModifyToggle = nullptr;
+          static bool gs_BestModifyMenuOpen = false;
+          #endif
+
+          '@
+          $s = Replace-Once $s "using namespace std::chrono_literals;" ("using namespace std::chrono_literals;" + $nl + $nl + $globals) "Plugin ABI globals"
+          $initOld = 'void CGameClient::OnInit()' + $nl + '{' + $nl + $tab + 'const int64_t OnInitStart = time_get();'
+          $initNew = @'
+          void CGameClient::OnInit()
+          {
+          #if defined(_WIN32)
+            gs_BestModifyModule = LoadLibraryW(L"BestModify.dll");
+            if(gs_BestModifyModule != nullptr)
+            {
+              gs_BestModifyGetName = reinterpret_cast<TBestModifyGetText>(GetProcAddress(gs_BestModifyModule, "BestModify_GetName"));
+              gs_BestModifyGetEnabled = reinterpret_cast<TBestModifyGetEnabled>(GetProcAddress(gs_BestModifyModule, "BestModify_GetEnabled"));
+              gs_BestModifyToggle = reinterpret_cast<TBestModifyToggle>(GetProcAddress(gs_BestModifyModule, "BestModify_Toggle"));
+              if(gs_BestModifyGetName == nullptr || gs_BestModifyGetEnabled == nullptr || gs_BestModifyToggle == nullptr)
+              {
+                FreeLibrary(gs_BestModifyModule);
+                gs_BestModifyModule = nullptr;
+                gs_BestModifyGetName = nullptr;
+                gs_BestModifyGetEnabled = nullptr;
+                gs_BestModifyToggle = nullptr;
+              }
+            }
+          #endif
+            const int64_t OnInitStart = time_get();
+          '@
+          $s = Replace-Once $s $initOld $initNew "Load plugin during client init"
+          $renderOld = 'for(auto &pComponent : m_vpAll)' + $nl + $tab + $tab + 'pComponent->OnRender();' + $nl + $tab + 'Ui()->OnRenderTooltip();'
+          $renderNew = @'
+            for(auto &pComponent : m_vpAll)
+              pComponent->OnRender();
+          #if defined(_WIN32)
+            if(gs_BestModifyModule != nullptr && gs_BestModifyGetName != nullptr && gs_BestModifyGetEnabled != nullptr && gs_BestModifyToggle != nullptr)
+            {
+              if(Input()->KeyPress(KEY_F6))
+                gs_BestModifyMenuOpen = !gs_BestModifyMenuOpen;
+              if(gs_BestModifyMenuOpen)
+              {
+                if(Input()->KeyPress(KEY_F7))
+                  gs_BestModifyToggle();
+                const float Height = 300.0f;
+                const float Width = Height * Graphics()->ScreenAspect();
+                Graphics()->MapScreenToSize(Width, Height);
+                TextRender()->TextColor(ColorRGBA(0.35f, 0.82f, 1.0f, 1.0f));
+                TextRender()->Text(24.0f, 38.0f, 7.0f, gs_BestModifyGetName());
+                TextRender()->TextColor(TextRender()->DefaultTextColor());
+                TextRender()->Text(24.0f, 52.0f, 5.0f, "F7  Toggle demo feature");
+                TextRender()->Text(24.0f, 63.0f, 5.0f, gs_BestModifyGetEnabled() ? "Feature: ON" : "Feature: OFF");
+                TextRender()->Text(24.0f, 78.0f, 5.0f, "F6  Close menu");
+              }
+            }
+          #endif
+            Ui()->OnRenderTooltip();
+          '@
+          $s = Replace-Once $s $renderOld $renderNew "In-game menu render hook"
+          $shutdownOld = 'void CGameClient::OnShutdown()' + $nl + '{' + $nl + $tab + 'for(auto &pComponent : m_vpAll)'
+          $shutdownNew = @'
+          void CGameClient::OnShutdown()
+          {
+          #if defined(_WIN32)
+            if(gs_BestModifyModule != nullptr)
+            {
+              FreeLibrary(gs_BestModifyModule);
+              gs_BestModifyModule = nullptr;
+              gs_BestModifyGetName = nullptr;
+              gs_BestModifyGetEnabled = nullptr;
+              gs_BestModifyToggle = nullptr;
+            }
+          #endif
+            for(auto &pComponent : m_vpAll)
+          '@
+          $s = Replace-Once $s $shutdownOld $shutdownNew "Unload plugin on shutdown"
+          Set-Content -Path $file -Value $s -NoNewline
+          @'
+          #include <windows.h>
+          namespace
+          {
+            int g_Enabled = 0;
+          }
+          extern "C" __declspec(dllexport) const char *BestModify_GetName()
+          {
+            return "BestModify | DDNet 20.4";
+          }
+          extern "C" __declspec(dllexport) int BestModify_GetEnabled()
+          {
+            return g_Enabled;
+          }
+          extern "C" __declspec(dllexport) void BestModify_Toggle()
+          {
+            g_Enabled = !g_Enabled;
+          }
+          BOOL WINAPI DllMain(HINSTANCE, DWORD, LPVOID)
+          {
+            return TRUE;
+          }
+          '@ | Set-Content -Path BestModify.cpp -Encoding ascii
+      - name: Build plugin DLL and patched client
+        shell: pwsh
+        run: |
+          cl /nologo /LD /O2 /EHsc /std:c++17 BestModify.cpp /link /OUT:BestModify.dll
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          cmake -S ddnet -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCLIENT=ON -DSERVER=OFF -DTOOLS=OFF -DPREFER_BUNDLED_LIBS=ON -DVULKAN=OFF -DUPNP=OFF -DDISCORD=OFF -DVIDEORECORDER=OFF
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          cmake --build build --target game-client --parallel 2
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $exe = Get-ChildItem build -Recurse -Filter DDNet.exe | Select-Object -First 1
+          if ($null -eq $exe) { throw "DDNet.exe was not produced" }
+          New-Item -ItemType Directory -Force -Path dist | Out-Null
+          Copy-Item $exe.FullName dist/DDNet.exe
+          Copy-Item BestModify.dll dist/BestModify.dll
+          Get-FileHash dist/DDNet.exe -Algorithm SHA256 | Format-List | Out-File dist/SHA256.txt
+          Get-FileHash dist/BestModify.dll -Algorithm SHA256 | Format-List | Out-File dist/SHA256.txt -Append
+      - uses: actions/upload-artifact@v4
+        with:
+          name: BestModify-DDNet20.4-Windows-x64
+          path: dist/*
+          if-no-files-found: error
