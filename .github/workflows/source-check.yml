@@ -29,7 +29,7 @@ jobs:
         run: |
           cmake -S ddnet -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCLIENT=ON -DSERVER=OFF -DTOOLS=OFF -DPREFER_BUNDLED_LIBS=ON -DVULKAN=OFF -DUPNP=OFF -DDISCORD=OFF -DVIDEORECORDER=OFF
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          cmake --build build --target DDNet --parallel 2
+          cmake --build build --target game-client --parallel 2
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           Get-ChildItem build -Recurse -Filter DDNet.exe | Select-Object FullName,Length | Format-Table -AutoSize | Out-String | Add-Content source-report.txt
       - name: Publish inspection report
