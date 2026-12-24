@@ -25,14 +25,19 @@ jobs:
           "=== Extension/plugin interface references ===" | Add-Content source-report.txt
           Get-ChildItem ddnet/src -Recurse -File -Include *.h,*.hpp,*.cpp,*.c | Select-String -Pattern 'LoadLibrary|GetProcAddress|dlopen|dlsym|plugin interface|plugin API|extension API' -SimpleMatch:$false | Select-Object -First 100 Path,LineNumber,Line | Format-Table -Wrap | Out-String | Add-Content source-report.txt
       - uses: ilammy/msvc-dev-cmd@v1
-      - name: Build official DDNet 20.4 client
+      - name: Apply BestModify plugin patch
+        shell: pwsh
+        run: |
+          python bestmodify/apply_patch.py ddnet
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Build DDNet 20.4 and BestModify plugin
         shell: pwsh
         run: |
           cmake -S ddnet -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCLIENT=ON -DSERVER=OFF -DTOOLS=OFF -DPREFER_BUNDLED_LIBS=ON -DVULKAN=OFF -DUPNP=OFF -DDISCORD=OFF -DVIDEORECORDER=OFF
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           cmake --build build --target game-client --parallel 2
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          Get-ChildItem build -Recurse -Filter DDNet.exe | Select-Object FullName,Length | Format-Table -AutoSize | Out-String | Add-Content source-report.txt
+          Get-ChildItem build -Recurse -Include DDNet.exe,BestModify.dll | Select-Object FullName,Length | Format-Table -AutoSize | Out-String | Add-Content source-report.txt
       - name: Publish inspection report
         shell: pwsh
         run: |
@@ -50,3 +55,4 @@ jobs:
             source-commit.txt
             version.txt
             build/DDNet.exe
+            build/BestModify.dll
